@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slideshow</title>
+
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: #91BD99;
+    flex-direction: column;
+  }
+
+  .slideshow-container {
+    position: relative;
+    width: 90vw;
+    max-width: 400px;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 2px solid black;
+    border-radius: 10px;
+    background: white;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  /* Slide clickeable sin imagen */
+  .link-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1DB954;
+  }
+
+  .link-slide a {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .dots-container {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .active {
+    background-color: #fff;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="slideshow-container">
+
+  <!-- Carta 1 -->
+  <div class="slide">
+    <img src="imagenes/carta1.png" alt="Carta 1">
+  </div>
+
+  <!-- Carta 2 -->
+  <div class="slide">
+    <img src="imagenes/carta2.png" alt="Carta 2">
+  </div>
+
+  <!-- Carta 3 -->
+  <div class="slide">
+    <img src="imagenes/carta3.png" alt="Carta 3">
+  </div>
+
+  <!-- Slide tipo QR (sin imagen, clickeable) -->
+  <div class="slide link-slide">
+    <a href="https://open.spotify.com/playlist/0VBTxYDY9vvuhNDBN6jNc8?si=w1_Kp77oSymvfi2KXakLxQ"
+       target="_blank">
+      toka aki uwuwu!
+    </a>
+  </div>
+
+</div>
+
+<!-- Puntos -->
+<div class="dots-container">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+  <span class="dot" onclick="currentSlide(4)"></span>
+</div>
+
+<script>
+let slideIndex = 1;
+showSlides(slideIndex);
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+
+  if (n > slides.length) slideIndex = 1;
+  if (n < 1) slideIndex = slides.length;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+
+  slides[slideIndex - 1].style.display = "block";
+  dots[slideIndex - 1].className += " active";
+}
+</script>
+
+</body>
+</html>
